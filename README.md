@@ -13,7 +13,6 @@ agents see the change.
 | [`jira`](jira/SKILL.md) | Work with Jira issues from the conversation — describe, create, update, comment, and transition (e.g. move to In Progress / Done). Uses a local Jira MCP, falling back to the REST API with configured credentials. |
 | [`terraform`](terraform/SKILL.md) | Gated Terraform workflow — plan first, explain changes, flag destructive actions, and confirm before every apply. |
 | [`write-log`](write-log/SKILL.md) | Draft a Jekyll engineering-log post from the current conversation (documentation + runbook). Writes to `ENG_LOG_DIR`. |
-| [`write-post`](write-post/SKILL.md) | Draft a post for your personal Jekyll blog in your voice, following the blog's conventions. Writes to `BLOG_DIR`. |
 
 ## Layout
 
@@ -45,11 +44,10 @@ missing). `skills.config` is gitignored; only the `.example` is committed.
 Keys: `CLAUDE_HOMES` (install.sh — which Claude home(s) to link into; defaults to
 `~/.claude`), `AGENTS_SKILLS_DIR` / `OPENCODE_COMMANDS_DIR` (install.sh — the
 opencode+pi targets; sensible defaults, rarely set), `AUTHOR_NAME`, `ENG_LOG_DIR`
-(write-log), `BLOG_DIR` / `BLOG_NAME` (write-post). The `jira` skill reads Jira
-credentials from environment variables (`JIRA_URL`, `JIRA_USERNAME`,
-`JIRA_API_TOKEN`), or from an MCP `env`/`environment` block in your agent's own
-config (Claude, opencode, Gemini, pi) — keep secrets in your shell or those
-configs, not in `skills.config`.
+(write-log). The `jira` skill reads Jira credentials from environment variables
+(`JIRA_URL`, `JIRA_USERNAME`, `JIRA_API_TOKEN`), or from an MCP
+`env`/`environment` block in your agent's own config (Claude, opencode, Gemini,
+pi) — keep secrets in your shell or those configs, not in `skills.config`.
 
 Out of the box the installer targets just `~/.claude`. To mirror skills into more
 than one home (e.g. a separate `~/.claude-personal`), set `CLAUDE_HOMES` (a bash
