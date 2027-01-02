@@ -28,9 +28,3 @@ AUTHOR_NAME=""
 
 # write-log: absolute path to your engineering log Jekyll `_posts` directory.
 ENG_LOG_DIR=""
-
-# write-post: absolute path to your personal Jekyll blog repo root.
-BLOG_DIR=""
-
-# write-post: your blog's public name/URL (e.g. "example.com"), used in copy.
-BLOG_NAME=""
